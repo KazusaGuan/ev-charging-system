@@ -20,6 +20,7 @@ typedef struct {
     /* ── Register form widgets ──────────────────────────────── */
     GtkWidget *reg_phone;
     GtkWidget *reg_code;
+    GtkWidget *reg_username;
     GtkWidget *reg_pass;
     GtkWidget *reg_confirm;
     GtkWidget *reg_msg;
@@ -113,6 +114,13 @@ on_register_clicked (GtkButton *btn, gpointer user_data)
     const char *code    = gtk_editable_get_text (GTK_EDITABLE (data->reg_code));
     const char *pass    = gtk_editable_get_text (GTK_EDITABLE (data->reg_pass));
     const char *confirm = gtk_editable_get_text (GTK_EDITABLE (data->reg_confirm));
+    const char *username = gtk_editable_get_text (GTK_EDITABLE (data->reg_username));
+
+    if (g_strcmp0 (username, "") == 0)
+    {
+        show_msg_label (data->reg_msg, "请输入用户名", TRUE);
+        return;
+    }
 
     if (!validate_phone (phone))
     {
@@ -326,6 +334,12 @@ build_register_form (LoginData *data)
     gtk_entry_set_max_length (GTK_ENTRY (data->reg_phone), 11);
     gtk_widget_add_css_class (data->reg_phone, "login-entry");
     gtk_box_append (GTK_BOX (box), data->reg_phone);
+
+    data->reg_username = gtk_entry_new ();
+    gtk_entry_set_placeholder_text (GTK_ENTRY (data->reg_username), "用户名");
+    gtk_entry_set_max_length (GTK_ENTRY (data->reg_username), 64);
+    gtk_widget_add_css_class (data->reg_username, "login-entry");
+    gtk_box_append (GTK_BOX (box), data->reg_username);
 
     GtkWidget *code_btn = gtk_button_new_with_label ("获取验证码");
     gtk_widget_add_css_class (code_btn, "code-button");

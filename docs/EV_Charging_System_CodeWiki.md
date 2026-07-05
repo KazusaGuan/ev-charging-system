@@ -219,7 +219,7 @@ main() → ev_charging_app_new() → g_application_run()
 - **职责**: 用户身份认证，包括登录、注册、密码找回三个子界面
 - **核心功能**:
   - 手机号 + 密码登录
-  - 新用户注册（手机号 + 验证码模拟 + 两次密码确认）
+  - 新用户注册（手机号 + 用户名 + 验证码模拟 + 两次密码确认）
   - 密码找回流程
   - 登录成功 → 切换到主界面
   - 输入校验（手机号格式、密码长度、验证码匹配）
@@ -342,7 +342,6 @@ typedef struct {
     char    phone[12];       // 手机号 (11位)
     char    password[65];    // 密码哈希 (SHA-256)
     char    username[64];    // 用户名
-    char    id_number[19];   // 身份证号
     time_t  created_at;      // 注册时间
     int     vehicle_count;   // 绑定车辆数
 } User;
@@ -404,7 +403,7 @@ typedef struct {
 
 | 文件 | 字段 | 说明 |
 |------|------|------|
-| `users.csv` | phone, password_hash, username, id_number, created_at, vehicle_count | 用户账户数据 |
+| `users.csv` | phone, password_hash, username, created_at, vehicle_count | 用户账户数据 |
 | `vehicles.csv` | vin, plate_number, brand, model, battery_capacity, battery_level, battery_percent, odometer, efficiency, owner_phone | 车辆信息数据 |
 | `stations.csv` | station_id, name, longitude, latitude, address, power, total_ports, available_ports, type | 充电桩/换电站数据 |
 | `records.csv` | record_id, plate_number, station_id, start_time, end_time, energy_charged, cost, start_level, end_level, type | 充电/换电记录 |
@@ -510,7 +509,7 @@ UI 构建顺序:
 返回值: GtkWidget * (注册页面根控件)
 ```
 
-- 构建注册界面：手机号、验证码、两次密码输入、注册按钮
+- 构建注册界面：手机号、用户名、验证码、两次密码输入、注册按钮
 - 验证码使用随机数模拟发送
 - 两次密码一致性校验
 - 注册成功后自动登录并跳转
